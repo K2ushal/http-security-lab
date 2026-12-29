@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>HTTP Security Lab · Case review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f4;color:#13343a;font:15px/1.5 system-ui,sans-serif}
+header,nav,main,footer{padding:18px max(4%,calc((100% - 1200px)/2))}
+header,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:#102f37;color:white}header b{font-size:18px}header span{color:#9eeacf}
+nav{border-bottom:1px solid #cbdad7;background:white}nav div{display:flex;gap:6px;flex-wrap:wrap}
+button,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #b7cbc9;border-radius:7px;padding:9px 12px}
+button{cursor:pointer;font-weight:600}button:hover,button[aria-current=true],button.primary{background:#006957;color:white}
+button.done{border-bottom:4px solid #009d82}
+h1{font-size:30px;letter-spacing:-1px;margin:4px 0}h2{font-size:19px;margin:0 0 10px}p{margin:6px 0 14px}
+small,label{font-size:13px;font-weight:650;color:#376061}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+section,aside{background:white;border:1px solid #d9e4e1;padding:22px;border-radius:14px;min-width:0}
+code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 monospace;background:#173943;color:#b8fbe0;border-radius:8px;padding:13px;margin-bottom:18px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:6px 0 16px;font:13px/1.45 monospace}
+th,td{padding:9px 7px;text-align:left;border-bottom:1px solid #dce8e5;overflow-wrap:anywhere;vertical-align:top}th{background:#e8f5f0;font:600 13px system-ui}
+select,textarea,form button{width:100%;margin:5px 0 13px}textarea{resize:vertical}summary{cursor:pointer;font-weight:600}
+details{margin:12px 0}#feedback{border-top:2px solid #078776;padding-top:14px;overflow-wrap:anywhere}
+footer{font-size:13px;color:#436260;padding-top:0}#summary{font-size:14px}
+@media(max-width:950px){main{grid-template-columns:100%}section,aside{padding:15px}nav button{padding:7px 10px}th,td{font-size:12px;padding:8px 4px}}
+</style>
+<header><b>⇄ &nbsp; HTTP Security Lab</b><span>Case review &nbsp; / &nbsp; Offline training</span></header>
+<nav><div id="cases" aria-label="Select a case"></div><span id="summary"></span><button id="export">Export notes ↓</button></nav>
+<main>
+<section>
+<small id="index"></small><h1 id="title"></h1>
+<p id="rule"></p><code id="request"></code>
+<div id="evidence"></div>
+<details><summary>How to read this evidence</summary>
+<p>Each table shows two observations of one response. Upstream is the document service reply as seen by the proxy. Client is what arrived after translation. Compare both against the requirement, even when the columns agree. A dash means the field is absent.</p>
+<p>These are selected fields from a controlled exercise. Some values were edited after capture. Treat each value independently. The records are not raw packets.</p></details>
+</section>
+<aside><h2>Your assessment</h2>
+<details open><summary>Impact rubric</summary>
+<p><b>Material</b> means private content or its storage policy is affected. <b>Limited</b> means another requirement failed. <b>Clear</b> means the stated rule holds.</p></details>
+<form>
+<label for="decision">Impact</label><select required id="decision"><option value="">Choose impact</option><option>Material</option><option>Limited</option><option>Clear</option></select>
+<label for="field">Decisive evidence</label><select required id="field"></select>
+<label for="notes">What does the evidence establish?</label>
+<textarea id="notes" required minlength="10" rows="4" placeholder="Cite the observation and one limit."></textarea>
+<button class="primary" id="submit">Check assessment</button></form>
+<div id="feedback" role="status" hidden></div><button id="next" hidden>Next case →</button>
+</aside>
+</main>
+<footer>Answers stay in this tab until reload. Export notes to keep your work. The score covers impact and field selection only. Answers are embedded for self-study.</footer>
+<script type="application/json" id="dataset">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</html>

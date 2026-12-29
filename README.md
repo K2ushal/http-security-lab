@@ -1,5 +1,27 @@
 # HTTP Security Lab
 
+**Can HTTP/1.1 and HTTP/2 agree on the same wrong answer?**
+
+The original regression suite missed one controlled change because every observation agreed and the expected media type was absent from the test. Adding a separate media-type check caught it. This is a measured gap in the lab's test coverage.
+
+| Check | Edited pairs flagged | Clean pairs flagged |
+| --- | ---: | ---: |
+| Compare client responses across protocols | 12 / 36 | 0 / 12 |
+| Original combined suite | 35 / 36 | 0 / 12 |
+| Revised suite | 36 / 36 | 0 / 12 |
+
+The 36 edits are synthetic changes to recorded data, not live vulnerabilities. The three variants per scenario are related. These results apply only to these fixtures.
+
+[Assessment report](docs/review.md) · [Measured comparison](reports/comparison.md) · [Reproduction code](src/study.mjs)
+
+## Review eight cases yourself
+
+[Download the project ZIP](https://github.com/K2ushal/http-security-lab/archive/refs/heads/main.zip), extract it and open **reports/review.html**. Select an impact and a decisive field, explain your reasoning and compare it with the clean records. Export your notes before closing the tab. The viewer works offline.
+
+![Offline case review with paired observations and an impact rubric](docs/review.png)
+
+## Browser experiment
+
 **Can two requests both return HTTP 200 while only one page can read the response?**
 
 Yes. In a local Chromium experiment, the server finished both requests with 200. The allowed page read the text. The other page received a JavaScript `TypeError`. The browser enforced a sharing policy after the server returned its response.
@@ -26,7 +48,7 @@ Download the repository as a ZIP, extract it and open **reports/index.html** loc
 | Client exchanges | 24 across HTTP/1.1 and HTTP/2 |
 | Checks across all exchanges | 324 passed |
 | Matching selected response fields, bodies and statuses | 12 of 12 pairs |
-| Automated Node tests | 22 passed, including 7 negative controls |
+| Automated Node tests | 28 passed, including 7 negative controls and 6 comparison tests |
 | Separate Chromium experiment | Both responses returned 200. One was readable by the requesting page. |
 
 The checks repeat across scenarios. This is a small regression suite, not a count of distinct vulnerabilities or a security certification.
@@ -39,7 +61,7 @@ Use Node.js 22 or 24, npm and OpenSSL 3 on your PATH. The core lab uses Node's s
 npm run verify
 ```
 
-This runs the tests, then regenerates results in memory and compares both reports with the committed files. A failed check or stale report returns a nonzero exit code. To deliberately refresh the reports after editing a scenario, run `npm run lab` and review the diff. Use `npm test` for the Node tests alone.
+This runs the tests, then regenerates results in memory and compares the generated reports with the committed files. A failed check or stale report returns a nonzero exit code. To deliberately refresh the reports after editing a scenario, run `npm run lab` and review the diff. Use `npm test` for the Node tests alone.
 
 Optional container verification with Docker installed:
 
@@ -58,10 +80,11 @@ Use Python 3.10+ in a virtual environment. The tests use system Chromium if inst
 python -m pip install playwright
 python -m playwright install chromium
 python tests/viewer.py
+python tests/review.py
 python tests/browser_policy.py
 ```
 
-The viewer test checks filtering, navigation, protocol selection and horizontal overflow at 1366px and 390px. The policy test launches three local origins and compares what the server completed with what Chromium exposed to JavaScript.
+The case review test verifies scoring, corrections and note export. The viewer test checks filtering, navigation, protocol selection and horizontal overflow at 1366px and 390px. The policy test launches three local origins and compares what the server completed with what Chromium exposed to JavaScript.
 
 ## Design
 

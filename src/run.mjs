@@ -1,3 +1,4 @@
+import { study, markdown, exercises } from "./study.mjs";
 import { measure } from "./checks.mjs";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 const path = (name) => new URL("../" + name, import.meta.url);
@@ -12,6 +13,22 @@ const page = html
   .replace("/*DATA*/", () => JSON.stringify(report).replaceAll("<", "\\u003c"))
   .replace("/*SCRIPT*/", () => script);
 const artifacts = { "reports/trace.json": json, "reports/index.html": page };
+const reviewJS = await read("viewer/review.js");
+const analysis = study(report.results);
+if (
+  Object.values(analysis.counts).some((c) => c.clean !== 0) ||
+  analysis.rows.some((r) => r.flags.revised !== (r.variant !== "clean"))
+) {
+  console.error("Unexpected control or retest outcome");
+  process.exitCode = 1;
+}
+artifacts["reports/comparison.md"] = markdown(analysis);
+artifacts["reports/comparison.json"] = JSON.stringify(analysis, null, 2) + "\n";
+artifacts["reports/review.html"] = (await read("viewer/review.html"))
+  .replace("/*DATA*/", () =>
+    JSON.stringify(exercises(report.results)).replaceAll("<", "\\u003c"),
+  )
+  .replace("/*SCRIPT*/", () => reviewJS);
 for (const s of report.results) {
   console.log(
     s.pass ? "PASS" : "FAIL",

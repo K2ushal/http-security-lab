@@ -1,0 +1,674 @@
+{
+  "names": {
+    "status": "Expected status only",
+    "pair": "Protocol agreement",
+    "hop": "Proxy fidelity",
+    "contract": "Application contract",
+    "combined": "Original checks together",
+    "revised": "With media-type requirement"
+  },
+  "counts": {
+    "status": {
+      "clean": 0,
+      "shared": 1,
+      "edge-both": 1,
+      "edge-h2": 1
+    },
+    "pair": {
+      "clean": 0,
+      "shared": 0,
+      "edge-both": 0,
+      "edge-h2": 12
+    },
+    "hop": {
+      "clean": 0,
+      "shared": 0,
+      "edge-both": 12,
+      "edge-h2": 12
+    },
+    "contract": {
+      "clean": 0,
+      "shared": 11,
+      "edge-both": 11,
+      "edge-h2": 11
+    },
+    "combined": {
+      "clean": 0,
+      "shared": 11,
+      "edge-both": 12,
+      "edge-h2": 12
+    },
+    "revised": {
+      "clean": 0,
+      "shared": 12,
+      "edge-both": 12,
+      "edge-h2": 12
+    }
+  },
+  "rows": [
+    {
+      "id": "read",
+      "variant": "clean",
+      "field": null,
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": false,
+        "contract": false,
+        "combined": false,
+        "revised": false
+      }
+    },
+    {
+      "id": "read",
+      "variant": "shared",
+      "field": "etag",
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": false,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "read",
+      "variant": "edge-both",
+      "field": "etag",
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": true,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "read",
+      "variant": "edge-h2",
+      "field": "etag",
+      "flags": {
+        "status": false,
+        "pair": true,
+        "hop": true,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "head",
+      "variant": "clean",
+      "field": null,
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": false,
+        "contract": false,
+        "combined": false,
+        "revised": false
+      }
+    },
+    {
+      "id": "head",
+      "variant": "shared",
+      "field": "content-length",
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": false,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "head",
+      "variant": "edge-both",
+      "field": "content-length",
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": true,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "head",
+      "variant": "edge-h2",
+      "field": "content-length",
+      "flags": {
+        "status": false,
+        "pair": true,
+        "hop": true,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "fresh",
+      "variant": "clean",
+      "field": null,
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": false,
+        "contract": false,
+        "combined": false,
+        "revised": false
+      }
+    },
+    {
+      "id": "fresh",
+      "variant": "shared",
+      "field": "etag",
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": false,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "fresh",
+      "variant": "edge-both",
+      "field": "etag",
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": true,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "fresh",
+      "variant": "edge-h2",
+      "field": "etag",
+      "flags": {
+        "status": false,
+        "pair": true,
+        "hop": true,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "stale",
+      "variant": "clean",
+      "field": null,
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": false,
+        "contract": false,
+        "combined": false,
+        "revised": false
+      }
+    },
+    {
+      "id": "stale",
+      "variant": "shared",
+      "field": "status",
+      "flags": {
+        "status": true,
+        "pair": false,
+        "hop": false,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "stale",
+      "variant": "edge-both",
+      "field": "status",
+      "flags": {
+        "status": true,
+        "pair": false,
+        "hop": true,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "stale",
+      "variant": "edge-h2",
+      "field": "status",
+      "flags": {
+        "status": true,
+        "pair": true,
+        "hop": true,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "guest",
+      "variant": "clean",
+      "field": null,
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": false,
+        "contract": false,
+        "combined": false,
+        "revised": false
+      }
+    },
+    {
+      "id": "guest",
+      "variant": "shared",
+      "field": "www-authenticate",
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": false,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "guest",
+      "variant": "edge-both",
+      "field": "www-authenticate",
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": true,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "guest",
+      "variant": "edge-h2",
+      "field": "www-authenticate",
+      "flags": {
+        "status": false,
+        "pair": true,
+        "hop": true,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "member",
+      "variant": "clean",
+      "field": null,
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": false,
+        "contract": false,
+        "combined": false,
+        "revised": false
+      }
+    },
+    {
+      "id": "member",
+      "variant": "shared",
+      "field": "body",
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": false,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "member",
+      "variant": "edge-both",
+      "field": "body",
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": true,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "member",
+      "variant": "edge-h2",
+      "field": "body",
+      "flags": {
+        "status": false,
+        "pair": true,
+        "hop": true,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "editor",
+      "variant": "clean",
+      "field": null,
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": false,
+        "contract": false,
+        "combined": false,
+        "revised": false
+      }
+    },
+    {
+      "id": "editor",
+      "variant": "shared",
+      "field": "cache-control",
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": false,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "editor",
+      "variant": "edge-both",
+      "field": "cache-control",
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": true,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "editor",
+      "variant": "edge-h2",
+      "field": "cache-control",
+      "flags": {
+        "status": false,
+        "pair": true,
+        "hop": true,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "preflight",
+      "variant": "clean",
+      "field": null,
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": false,
+        "contract": false,
+        "combined": false,
+        "revised": false
+      }
+    },
+    {
+      "id": "preflight",
+      "variant": "shared",
+      "field": "access-control-allow-methods",
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": false,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "preflight",
+      "variant": "edge-both",
+      "field": "access-control-allow-methods",
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": true,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "preflight",
+      "variant": "edge-h2",
+      "field": "access-control-allow-methods",
+      "flags": {
+        "status": false,
+        "pair": true,
+        "hop": true,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "other",
+      "variant": "clean",
+      "field": null,
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": false,
+        "contract": false,
+        "combined": false,
+        "revised": false
+      }
+    },
+    {
+      "id": "other",
+      "variant": "shared",
+      "field": "access-control-allow-origin",
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": false,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "other",
+      "variant": "edge-both",
+      "field": "access-control-allow-origin",
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": true,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "other",
+      "variant": "edge-h2",
+      "field": "access-control-allow-origin",
+      "flags": {
+        "status": false,
+        "pair": true,
+        "hop": true,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "allowed",
+      "variant": "clean",
+      "field": null,
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": false,
+        "contract": false,
+        "combined": false,
+        "revised": false
+      }
+    },
+    {
+      "id": "allowed",
+      "variant": "shared",
+      "field": "vary",
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": false,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "allowed",
+      "variant": "edge-both",
+      "field": "vary",
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": true,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "allowed",
+      "variant": "edge-h2",
+      "field": "vary",
+      "flags": {
+        "status": false,
+        "pair": true,
+        "hop": true,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "query",
+      "variant": "clean",
+      "field": null,
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": false,
+        "contract": false,
+        "combined": false,
+        "revised": false
+      }
+    },
+    {
+      "id": "query",
+      "variant": "shared",
+      "field": "body",
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": false,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "query",
+      "variant": "edge-both",
+      "field": "body",
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": true,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "query",
+      "variant": "edge-h2",
+      "field": "body",
+      "flags": {
+        "status": false,
+        "pair": true,
+        "hop": true,
+        "contract": true,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "method",
+      "variant": "clean",
+      "field": null,
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": false,
+        "contract": false,
+        "combined": false,
+        "revised": false
+      }
+    },
+    {
+      "id": "method",
+      "variant": "shared",
+      "field": "content-type",
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": false,
+        "contract": false,
+        "combined": false,
+        "revised": true
+      }
+    },
+    {
+      "id": "method",
+      "variant": "edge-both",
+      "field": "content-type",
+      "flags": {
+        "status": false,
+        "pair": false,
+        "hop": true,
+        "contract": false,
+        "combined": true,
+        "revised": true
+      }
+    },
+    {
+      "id": "method",
+      "variant": "edge-h2",
+      "field": "content-type",
+      "flags": {
+        "status": false,
+        "pair": true,
+        "hop": true,
+        "contract": false,
+        "combined": true,
+        "revised": true
+      }
+    }
+  ]
+}
