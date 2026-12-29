@@ -1,0 +1,2901 @@
+{
+  "schema": 1,
+  "results": [
+    {
+      "id": "read",
+      "group": "Semantics",
+      "title": "Read the guide",
+      "question": "Does a change of protocol affect the returned text?",
+      "request": {
+        "method": "GET",
+        "path": "/guide",
+        "headers": {}
+      },
+      "expected": {
+        "status": 200,
+        "body": "HTTP field guide",
+        "fields": {
+          "cache-control": "public, max-age=60",
+          "etag": "\"guide-v1\""
+        }
+      },
+      "runs": [
+        {
+          "version": "1.1",
+          "trace": {
+            "edge": {
+              "method": "GET",
+              "path": "/guide",
+              "headers": {},
+              "version": "1.1",
+              "authority": "127.0.0.1:EDGE",
+              "fields": [
+                "host"
+              ]
+            },
+            "alpn": "http/1.1",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "GET",
+              "path": "/guide",
+              "headers": {},
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "16",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin"
+              },
+              "body": "HTTP field guide"
+            },
+            "client": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "16",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin"
+              },
+              "body": "HTTP field guide"
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            },
+            {
+              "name": "cache-control",
+              "pass": true
+            },
+            {
+              "name": "etag",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "version": "2.0",
+          "trace": {
+            "edge": {
+              "method": "GET",
+              "path": "/guide",
+              "headers": {},
+              "version": "2.0",
+              "authority": "localhost:EDGE",
+              "fields": [
+                ":method",
+                ":path",
+                ":authority",
+                ":scheme"
+              ]
+            },
+            "alpn": "h2",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "GET",
+              "path": "/guide",
+              "headers": {},
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "16",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin"
+              },
+              "body": "HTTP field guide"
+            },
+            "client": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "16",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin"
+              },
+              "body": "HTTP field guide"
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            },
+            {
+              "name": "cache-control",
+              "pass": true
+            },
+            {
+              "name": "etag",
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "equivalent": true,
+      "pass": true
+    },
+    {
+      "id": "head",
+      "group": "Semantics",
+      "title": "Headers without a body",
+      "question": "HEAD describes the same representation as GET. Check its length even though no bytes arrive.",
+      "request": {
+        "method": "HEAD",
+        "path": "/guide",
+        "headers": {}
+      },
+      "expected": {
+        "status": 200,
+        "body": "",
+        "fields": {
+          "content-length": "16",
+          "etag": "\"guide-v1\""
+        }
+      },
+      "runs": [
+        {
+          "version": "1.1",
+          "trace": {
+            "edge": {
+              "method": "HEAD",
+              "path": "/guide",
+              "headers": {},
+              "version": "1.1",
+              "authority": "127.0.0.1:EDGE",
+              "fields": [
+                "host"
+              ]
+            },
+            "alpn": "http/1.1",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "HEAD",
+              "path": "/guide",
+              "headers": {},
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "16",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin"
+              },
+              "body": ""
+            },
+            "client": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "16",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin"
+              },
+              "body": ""
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            },
+            {
+              "name": "content-length",
+              "pass": true
+            },
+            {
+              "name": "etag",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "version": "2.0",
+          "trace": {
+            "edge": {
+              "method": "HEAD",
+              "path": "/guide",
+              "headers": {},
+              "version": "2.0",
+              "authority": "localhost:EDGE",
+              "fields": [
+                ":method",
+                ":path",
+                ":authority",
+                ":scheme"
+              ]
+            },
+            "alpn": "h2",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "HEAD",
+              "path": "/guide",
+              "headers": {},
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "16",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin"
+              },
+              "body": ""
+            },
+            "client": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "16",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin"
+              },
+              "body": ""
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            },
+            {
+              "name": "content-length",
+              "pass": true
+            },
+            {
+              "name": "etag",
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "equivalent": true,
+      "pass": true
+    },
+    {
+      "id": "fresh",
+      "group": "Caching",
+      "title": "Reuse a current copy",
+      "question": "A matching validator means the client can keep its representation. No shared cache runs in this lab.",
+      "request": {
+        "method": "GET",
+        "path": "/guide",
+        "headers": {
+          "if-none-match": "\"guide-v1\""
+        }
+      },
+      "expected": {
+        "status": 304,
+        "body": "",
+        "fields": {
+          "etag": "\"guide-v1\""
+        }
+      },
+      "runs": [
+        {
+          "version": "1.1",
+          "trace": {
+            "edge": {
+              "method": "GET",
+              "path": "/guide",
+              "headers": {
+                "if-none-match": "\"guide-v1\""
+              },
+              "version": "1.1",
+              "authority": "127.0.0.1:EDGE",
+              "fields": [
+                "host"
+              ]
+            },
+            "alpn": "http/1.1",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "GET",
+              "path": "/guide",
+              "headers": {
+                "if-none-match": "\"guide-v1\""
+              },
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 304,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin"
+              },
+              "body": ""
+            },
+            "client": {
+              "status": 304,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin"
+              },
+              "body": ""
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            },
+            {
+              "name": "etag",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "version": "2.0",
+          "trace": {
+            "edge": {
+              "method": "GET",
+              "path": "/guide",
+              "headers": {
+                "if-none-match": "\"guide-v1\""
+              },
+              "version": "2.0",
+              "authority": "localhost:EDGE",
+              "fields": [
+                ":method",
+                ":path",
+                ":authority",
+                ":scheme"
+              ]
+            },
+            "alpn": "h2",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "GET",
+              "path": "/guide",
+              "headers": {
+                "if-none-match": "\"guide-v1\""
+              },
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 304,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin"
+              },
+              "body": ""
+            },
+            "client": {
+              "status": 304,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin"
+              },
+              "body": ""
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            },
+            {
+              "name": "etag",
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "equivalent": true,
+      "pass": true
+    },
+    {
+      "id": "stale",
+      "group": "Caching",
+      "title": "Refresh an old copy",
+      "question": "An old validator should return the current representation.",
+      "request": {
+        "method": "GET",
+        "path": "/guide",
+        "headers": {
+          "if-none-match": "\"guide-v0\""
+        }
+      },
+      "expected": {
+        "status": 200,
+        "body": "HTTP field guide",
+        "fields": {
+          "etag": "\"guide-v1\""
+        }
+      },
+      "runs": [
+        {
+          "version": "1.1",
+          "trace": {
+            "edge": {
+              "method": "GET",
+              "path": "/guide",
+              "headers": {
+                "if-none-match": "\"guide-v0\""
+              },
+              "version": "1.1",
+              "authority": "127.0.0.1:EDGE",
+              "fields": [
+                "host"
+              ]
+            },
+            "alpn": "http/1.1",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "GET",
+              "path": "/guide",
+              "headers": {
+                "if-none-match": "\"guide-v0\""
+              },
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "16",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin"
+              },
+              "body": "HTTP field guide"
+            },
+            "client": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "16",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin"
+              },
+              "body": "HTTP field guide"
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            },
+            {
+              "name": "etag",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "version": "2.0",
+          "trace": {
+            "edge": {
+              "method": "GET",
+              "path": "/guide",
+              "headers": {
+                "if-none-match": "\"guide-v0\""
+              },
+              "version": "2.0",
+              "authority": "localhost:EDGE",
+              "fields": [
+                ":method",
+                ":path",
+                ":authority",
+                ":scheme"
+              ]
+            },
+            "alpn": "h2",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "GET",
+              "path": "/guide",
+              "headers": {
+                "if-none-match": "\"guide-v0\""
+              },
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "16",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin"
+              },
+              "body": "HTTP field guide"
+            },
+            "client": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "16",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin"
+              },
+              "body": "HTTP field guide"
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            },
+            {
+              "name": "etag",
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "equivalent": true,
+      "pass": true
+    },
+    {
+      "id": "guest",
+      "group": "Access",
+      "title": "Missing identity",
+      "question": "The private page requires an identity. The lab uses fixed role labels instead of real credentials.",
+      "request": {
+        "method": "GET",
+        "path": "/notes",
+        "headers": {}
+      },
+      "expected": {
+        "status": 401,
+        "body": "Identity required",
+        "fields": {
+          "www-authenticate": "Lab realm=\"notes\"",
+          "cache-control": "private, no-store"
+        }
+      },
+      "runs": [
+        {
+          "version": "1.1",
+          "trace": {
+            "edge": {
+              "method": "GET",
+              "path": "/notes",
+              "headers": {},
+              "version": "1.1",
+              "authority": "127.0.0.1:EDGE",
+              "fields": [
+                "host"
+              ]
+            },
+            "alpn": "http/1.1",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "GET",
+              "path": "/notes",
+              "headers": {},
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 401,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "17",
+                "cache-control": "private, no-store",
+                "www-authenticate": "Lab realm=\"notes\""
+              },
+              "body": "Identity required"
+            },
+            "client": {
+              "status": 401,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "17",
+                "cache-control": "private, no-store",
+                "www-authenticate": "Lab realm=\"notes\""
+              },
+              "body": "Identity required"
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            },
+            {
+              "name": "www-authenticate",
+              "pass": true
+            },
+            {
+              "name": "cache-control",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "version": "2.0",
+          "trace": {
+            "edge": {
+              "method": "GET",
+              "path": "/notes",
+              "headers": {},
+              "version": "2.0",
+              "authority": "localhost:EDGE",
+              "fields": [
+                ":method",
+                ":path",
+                ":authority",
+                ":scheme"
+              ]
+            },
+            "alpn": "h2",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "GET",
+              "path": "/notes",
+              "headers": {},
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 401,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "17",
+                "cache-control": "private, no-store",
+                "www-authenticate": "Lab realm=\"notes\""
+              },
+              "body": "Identity required"
+            },
+            "client": {
+              "status": 401,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "17",
+                "cache-control": "private, no-store",
+                "www-authenticate": "Lab realm=\"notes\""
+              },
+              "body": "Identity required"
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            },
+            {
+              "name": "www-authenticate",
+              "pass": true
+            },
+            {
+              "name": "cache-control",
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "equivalent": true,
+      "pass": true
+    },
+    {
+      "id": "member",
+      "group": "Access",
+      "title": "Insufficient permission",
+      "question": "The reader is known but does not have permission to read editorial notes.",
+      "request": {
+        "method": "GET",
+        "path": "/notes",
+        "headers": {
+          "x-lab-role": "reader"
+        }
+      },
+      "expected": {
+        "status": 403,
+        "body": "Editor required",
+        "fields": {
+          "cache-control": "private, no-store"
+        }
+      },
+      "runs": [
+        {
+          "version": "1.1",
+          "trace": {
+            "edge": {
+              "method": "GET",
+              "path": "/notes",
+              "headers": {
+                "x-lab-role": "reader"
+              },
+              "version": "1.1",
+              "authority": "127.0.0.1:EDGE",
+              "fields": [
+                "host"
+              ]
+            },
+            "alpn": "http/1.1",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "GET",
+              "path": "/notes",
+              "headers": {
+                "x-lab-role": "reader"
+              },
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 403,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "15",
+                "cache-control": "private, no-store"
+              },
+              "body": "Editor required"
+            },
+            "client": {
+              "status": 403,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "15",
+                "cache-control": "private, no-store"
+              },
+              "body": "Editor required"
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            },
+            {
+              "name": "cache-control",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "version": "2.0",
+          "trace": {
+            "edge": {
+              "method": "GET",
+              "path": "/notes",
+              "headers": {
+                "x-lab-role": "reader"
+              },
+              "version": "2.0",
+              "authority": "localhost:EDGE",
+              "fields": [
+                ":method",
+                ":path",
+                ":authority",
+                ":scheme"
+              ]
+            },
+            "alpn": "h2",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "GET",
+              "path": "/notes",
+              "headers": {
+                "x-lab-role": "reader"
+              },
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 403,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "15",
+                "cache-control": "private, no-store"
+              },
+              "body": "Editor required"
+            },
+            "client": {
+              "status": 403,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "15",
+                "cache-control": "private, no-store"
+              },
+              "body": "Editor required"
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            },
+            {
+              "name": "cache-control",
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "equivalent": true,
+      "pass": true
+    },
+    {
+      "id": "editor",
+      "group": "Access",
+      "title": "Private response",
+      "question": "An editor can read the notes. The response must instruct caches not to store them.",
+      "request": {
+        "method": "GET",
+        "path": "/notes",
+        "headers": {
+          "x-lab-role": "editor"
+        }
+      },
+      "expected": {
+        "status": 200,
+        "body": "Draft notes",
+        "fields": {
+          "cache-control": "private, no-store"
+        }
+      },
+      "runs": [
+        {
+          "version": "1.1",
+          "trace": {
+            "edge": {
+              "method": "GET",
+              "path": "/notes",
+              "headers": {
+                "x-lab-role": "editor"
+              },
+              "version": "1.1",
+              "authority": "127.0.0.1:EDGE",
+              "fields": [
+                "host"
+              ]
+            },
+            "alpn": "http/1.1",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "GET",
+              "path": "/notes",
+              "headers": {
+                "x-lab-role": "editor"
+              },
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "11",
+                "cache-control": "private, no-store"
+              },
+              "body": "Draft notes"
+            },
+            "client": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "11",
+                "cache-control": "private, no-store"
+              },
+              "body": "Draft notes"
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            },
+            {
+              "name": "cache-control",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "version": "2.0",
+          "trace": {
+            "edge": {
+              "method": "GET",
+              "path": "/notes",
+              "headers": {
+                "x-lab-role": "editor"
+              },
+              "version": "2.0",
+              "authority": "localhost:EDGE",
+              "fields": [
+                ":method",
+                ":path",
+                ":authority",
+                ":scheme"
+              ]
+            },
+            "alpn": "h2",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "GET",
+              "path": "/notes",
+              "headers": {
+                "x-lab-role": "editor"
+              },
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "11",
+                "cache-control": "private, no-store"
+              },
+              "body": "Draft notes"
+            },
+            "client": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "11",
+                "cache-control": "private, no-store"
+              },
+              "body": "Draft notes"
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            },
+            {
+              "name": "cache-control",
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "equivalent": true,
+      "pass": true
+    },
+    {
+      "id": "preflight",
+      "group": "Browser policy",
+      "title": "Allowed preflight",
+      "question": "The origin explicitly allows the sample reader site to request GET.",
+      "request": {
+        "method": "OPTIONS",
+        "path": "/guide",
+        "headers": {
+          "origin": "https://reader.example",
+          "access-control-request-method": "GET"
+        }
+      },
+      "expected": {
+        "status": 204,
+        "body": "",
+        "fields": {
+          "access-control-allow-origin": "https://reader.example",
+          "access-control-allow-methods": "GET, HEAD",
+          "vary": "Origin, Access-Control-Request-Method"
+        }
+      },
+      "runs": [
+        {
+          "version": "1.1",
+          "trace": {
+            "edge": {
+              "method": "OPTIONS",
+              "path": "/guide",
+              "headers": {
+                "origin": "https://reader.example",
+                "access-control-request-method": "GET"
+              },
+              "version": "1.1",
+              "authority": "127.0.0.1:EDGE",
+              "fields": [
+                "host"
+              ]
+            },
+            "alpn": "http/1.1",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "OPTIONS",
+              "path": "/guide",
+              "headers": {
+                "origin": "https://reader.example",
+                "access-control-request-method": "GET"
+              },
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 204,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "cache-control": "no-store",
+                "vary": "Origin, Access-Control-Request-Method",
+                "access-control-allow-methods": "GET, HEAD",
+                "access-control-allow-origin": "https://reader.example"
+              },
+              "body": ""
+            },
+            "client": {
+              "status": 204,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "cache-control": "no-store",
+                "vary": "Origin, Access-Control-Request-Method",
+                "access-control-allow-methods": "GET, HEAD",
+                "access-control-allow-origin": "https://reader.example"
+              },
+              "body": ""
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            },
+            {
+              "name": "access-control-allow-origin",
+              "pass": true
+            },
+            {
+              "name": "access-control-allow-methods",
+              "pass": true
+            },
+            {
+              "name": "vary",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "version": "2.0",
+          "trace": {
+            "edge": {
+              "method": "OPTIONS",
+              "path": "/guide",
+              "headers": {
+                "origin": "https://reader.example",
+                "access-control-request-method": "GET"
+              },
+              "version": "2.0",
+              "authority": "localhost:EDGE",
+              "fields": [
+                ":method",
+                ":path",
+                ":authority",
+                ":scheme"
+              ]
+            },
+            "alpn": "h2",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "OPTIONS",
+              "path": "/guide",
+              "headers": {
+                "origin": "https://reader.example",
+                "access-control-request-method": "GET"
+              },
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 204,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "cache-control": "no-store",
+                "vary": "Origin, Access-Control-Request-Method",
+                "access-control-allow-methods": "GET, HEAD",
+                "access-control-allow-origin": "https://reader.example"
+              },
+              "body": ""
+            },
+            "client": {
+              "status": 204,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "cache-control": "no-store",
+                "vary": "Origin, Access-Control-Request-Method",
+                "access-control-allow-methods": "GET, HEAD",
+                "access-control-allow-origin": "https://reader.example"
+              },
+              "body": ""
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            },
+            {
+              "name": "access-control-allow-origin",
+              "pass": true
+            },
+            {
+              "name": "access-control-allow-methods",
+              "pass": true
+            },
+            {
+              "name": "vary",
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "equivalent": true,
+      "pass": true
+    },
+    {
+      "id": "other",
+      "group": "Browser policy",
+      "title": "No cross-origin grant",
+      "question": "HTTP can return 200 while browser JavaScript cannot read the response. Only the headers are checked here.",
+      "request": {
+        "method": "GET",
+        "path": "/guide",
+        "headers": {
+          "origin": "https://other.example"
+        }
+      },
+      "expected": {
+        "status": 200,
+        "body": "HTTP field guide",
+        "fields": {
+          "access-control-allow-origin": null,
+          "vary": "Origin"
+        }
+      },
+      "runs": [
+        {
+          "version": "1.1",
+          "trace": {
+            "edge": {
+              "method": "GET",
+              "path": "/guide",
+              "headers": {
+                "origin": "https://other.example"
+              },
+              "version": "1.1",
+              "authority": "127.0.0.1:EDGE",
+              "fields": [
+                "host"
+              ]
+            },
+            "alpn": "http/1.1",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "GET",
+              "path": "/guide",
+              "headers": {
+                "origin": "https://other.example"
+              },
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "16",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin"
+              },
+              "body": "HTTP field guide"
+            },
+            "client": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "16",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin"
+              },
+              "body": "HTTP field guide"
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            },
+            {
+              "name": "access-control-allow-origin",
+              "pass": true
+            },
+            {
+              "name": "vary",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "version": "2.0",
+          "trace": {
+            "edge": {
+              "method": "GET",
+              "path": "/guide",
+              "headers": {
+                "origin": "https://other.example"
+              },
+              "version": "2.0",
+              "authority": "localhost:EDGE",
+              "fields": [
+                ":method",
+                ":path",
+                ":authority",
+                ":scheme"
+              ]
+            },
+            "alpn": "h2",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "GET",
+              "path": "/guide",
+              "headers": {
+                "origin": "https://other.example"
+              },
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "16",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin"
+              },
+              "body": "HTTP field guide"
+            },
+            "client": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "16",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin"
+              },
+              "body": "HTTP field guide"
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            },
+            {
+              "name": "access-control-allow-origin",
+              "pass": true
+            },
+            {
+              "name": "vary",
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "equivalent": true,
+      "pass": true
+    },
+    {
+      "id": "allowed",
+      "group": "Browser policy",
+      "title": "Explicit origin grant",
+      "question": "The reply names the allowed site and tells caches that the response varies by Origin.",
+      "request": {
+        "method": "GET",
+        "path": "/guide",
+        "headers": {
+          "origin": "https://reader.example"
+        }
+      },
+      "expected": {
+        "status": 200,
+        "body": "HTTP field guide",
+        "fields": {
+          "access-control-allow-origin": "https://reader.example",
+          "vary": "Origin"
+        }
+      },
+      "runs": [
+        {
+          "version": "1.1",
+          "trace": {
+            "edge": {
+              "method": "GET",
+              "path": "/guide",
+              "headers": {
+                "origin": "https://reader.example"
+              },
+              "version": "1.1",
+              "authority": "127.0.0.1:EDGE",
+              "fields": [
+                "host"
+              ]
+            },
+            "alpn": "http/1.1",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "GET",
+              "path": "/guide",
+              "headers": {
+                "origin": "https://reader.example"
+              },
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "16",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin",
+                "access-control-allow-origin": "https://reader.example"
+              },
+              "body": "HTTP field guide"
+            },
+            "client": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "16",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin",
+                "access-control-allow-origin": "https://reader.example"
+              },
+              "body": "HTTP field guide"
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            },
+            {
+              "name": "access-control-allow-origin",
+              "pass": true
+            },
+            {
+              "name": "vary",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "version": "2.0",
+          "trace": {
+            "edge": {
+              "method": "GET",
+              "path": "/guide",
+              "headers": {
+                "origin": "https://reader.example"
+              },
+              "version": "2.0",
+              "authority": "localhost:EDGE",
+              "fields": [
+                ":method",
+                ":path",
+                ":authority",
+                ":scheme"
+              ]
+            },
+            "alpn": "h2",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "GET",
+              "path": "/guide",
+              "headers": {
+                "origin": "https://reader.example"
+              },
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "16",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin",
+                "access-control-allow-origin": "https://reader.example"
+              },
+              "body": "HTTP field guide"
+            },
+            "client": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "16",
+                "etag": "\"guide-v1\"",
+                "cache-control": "public, max-age=60",
+                "vary": "Origin",
+                "access-control-allow-origin": "https://reader.example"
+              },
+              "body": "HTTP field guide"
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            },
+            {
+              "name": "access-control-allow-origin",
+              "pass": true
+            },
+            {
+              "name": "vary",
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "equivalent": true,
+      "pass": true
+    },
+    {
+      "id": "query",
+      "group": "Semantics",
+      "title": "Preserve repeated fields",
+      "question": "The origin should receive both query values in order and decode the space once.",
+      "request": {
+        "method": "GET",
+        "path": "/topics?tag=http&tag=web%20security",
+        "headers": {}
+      },
+      "expected": {
+        "status": 200,
+        "body": "[\"http\",\"web security\"]",
+        "fields": {}
+      },
+      "runs": [
+        {
+          "version": "1.1",
+          "trace": {
+            "edge": {
+              "method": "GET",
+              "path": "/topics?tag=http&tag=web%20security",
+              "headers": {},
+              "version": "1.1",
+              "authority": "127.0.0.1:EDGE",
+              "fields": [
+                "host"
+              ]
+            },
+            "alpn": "http/1.1",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "GET",
+              "path": "/topics?tag=http&tag=web%20security",
+              "headers": {},
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "23",
+                "cache-control": "no-store"
+              },
+              "body": "[\"http\",\"web security\"]"
+            },
+            "client": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "23",
+                "cache-control": "no-store"
+              },
+              "body": "[\"http\",\"web security\"]"
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "version": "2.0",
+          "trace": {
+            "edge": {
+              "method": "GET",
+              "path": "/topics?tag=http&tag=web%20security",
+              "headers": {},
+              "version": "2.0",
+              "authority": "localhost:EDGE",
+              "fields": [
+                ":method",
+                ":path",
+                ":authority",
+                ":scheme"
+              ]
+            },
+            "alpn": "h2",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "GET",
+              "path": "/topics?tag=http&tag=web%20security",
+              "headers": {},
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "23",
+                "cache-control": "no-store"
+              },
+              "body": "[\"http\",\"web security\"]"
+            },
+            "client": {
+              "status": 200,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "23",
+                "cache-control": "no-store"
+              },
+              "body": "[\"http\",\"web security\"]"
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "equivalent": true,
+      "pass": true
+    },
+    {
+      "id": "method",
+      "group": "Semantics",
+      "title": "Unsupported operation",
+      "question": "The route is read-only. The reply must identify allowed methods.",
+      "request": {
+        "method": "POST",
+        "path": "/guide",
+        "headers": {}
+      },
+      "expected": {
+        "status": 405,
+        "body": "Read only",
+        "fields": {
+          "allow": "GET, HEAD, OPTIONS"
+        }
+      },
+      "runs": [
+        {
+          "version": "1.1",
+          "trace": {
+            "edge": {
+              "method": "POST",
+              "path": "/guide",
+              "headers": {},
+              "version": "1.1",
+              "authority": "127.0.0.1:EDGE",
+              "fields": [
+                "host"
+              ]
+            },
+            "alpn": "http/1.1",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "POST",
+              "path": "/guide",
+              "headers": {},
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 405,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "9",
+                "cache-control": "no-store",
+                "vary": "Origin",
+                "allow": "GET, HEAD, OPTIONS"
+              },
+              "body": "Read only"
+            },
+            "client": {
+              "status": 405,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "9",
+                "cache-control": "no-store",
+                "vary": "Origin",
+                "allow": "GET, HEAD, OPTIONS"
+              },
+              "body": "Read only"
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            },
+            {
+              "name": "allow",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "version": "2.0",
+          "trace": {
+            "edge": {
+              "method": "POST",
+              "path": "/guide",
+              "headers": {},
+              "version": "2.0",
+              "authority": "localhost:EDGE",
+              "fields": [
+                ":method",
+                ":path",
+                ":authority",
+                ":scheme"
+              ]
+            },
+            "alpn": "h2",
+            "tls": "TLSv1.3",
+            "origin": {
+              "method": "POST",
+              "path": "/guide",
+              "headers": {},
+              "version": "1.1",
+              "authority": "loopback:origin",
+              "fields": [
+                "host"
+              ]
+            },
+            "upstream": {
+              "status": 405,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "9",
+                "cache-control": "no-store",
+                "vary": "Origin",
+                "allow": "GET, HEAD, OPTIONS"
+              },
+              "body": "Read only"
+            },
+            "client": {
+              "status": 405,
+              "headers": {
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "9",
+                "cache-control": "no-store",
+                "vary": "Origin",
+                "allow": "GET, HEAD, OPTIONS"
+              },
+              "body": "Read only"
+            }
+          },
+          "checks": [
+            {
+              "name": "TLS protocol negotiation",
+              "pass": true
+            },
+            {
+              "name": "Edge HTTP version",
+              "pass": true
+            },
+            {
+              "name": "Origin HTTP version",
+              "pass": true
+            },
+            {
+              "name": "edge method",
+              "pass": true
+            },
+            {
+              "name": "edge path",
+              "pass": true
+            },
+            {
+              "name": "edge headers",
+              "pass": true
+            },
+            {
+              "name": "origin method",
+              "pass": true
+            },
+            {
+              "name": "origin path",
+              "pass": true
+            },
+            {
+              "name": "origin headers",
+              "pass": true
+            },
+            {
+              "name": "Response preserved",
+              "pass": true
+            },
+            {
+              "name": "Status",
+              "pass": true
+            },
+            {
+              "name": "Body",
+              "pass": true
+            },
+            {
+              "name": "allow",
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "equivalent": true,
+      "pass": true
+    }
+  ]
+}

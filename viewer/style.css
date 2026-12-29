@@ -1,0 +1,277 @@
+:root {
+  --ink: #142f37;
+  --muted: #516b71;
+  --sea: #006858;
+  --line: #d6e2df;
+  --mist: #e1f5ed;
+  --mono: ui-monospace, Consolas, monospace;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f2f6f5;
+  color: var(--ink);
+  font:
+    15px/1.48 system-ui,
+    sans-serif;
+}
+header,
+.intro,
+.top,
+#flow,
+header b {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+header {
+  padding: 15px max(5%, calc((100% - 1160px) / 2));
+  background: #102f37;
+  color: white;
+}
+header b {
+  font-size: 17px;
+}
+.mark {
+  color: #80ebbf;
+  font-size: 24px;
+}
+header > span,
+small,
+#path {
+  font: 600 12px var(--mono);
+  letter-spacing: 1px;
+}
+header > span {
+  color: #aad6cf;
+}
+main {
+  width: min(90%, 1160px);
+  margin: 32px auto;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  letter-spacing: -0.04em;
+}
+h1 {
+  font-size: 36px;
+}
+h2 {
+  font-size: 28px;
+  margin: 5px 0;
+}
+h3 {
+  font-size: 15px;
+  margin: 20px 0 7px;
+}
+p,
+footer {
+  color: var(--muted);
+}
+#summary {
+  display: flex;
+  gap: 24px;
+}
+#summary b {
+  display: block;
+  font-size: 22px;
+  letter-spacing: -1px;
+  color: var(--ink);
+}
+#summary span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.layout {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 22px;
+  margin: 26px 0;
+}
+aside,
+article {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 14px;
+  min-width: 0;
+}
+aside {
+  align-self: start;
+  padding: 16px 11px;
+}
+article {
+  padding: 26px;
+}
+label {
+  font-weight: 700;
+  margin-left: 7px;
+}
+button,
+select {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  border-radius: 7px;
+}
+select {
+  width: 96%;
+  margin: 12px 2%;
+  border: 1px solid var(--line);
+  padding: 9px;
+}
+button:hover {
+  background: #eef5f2;
+}
+nav button {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  text-align: left;
+  padding: 12px 8px;
+  align-items: baseline;
+  font-size: 14px;
+}
+nav button span {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+nav button[aria-current="true"] {
+  background: var(--mist);
+  color: var(--sea);
+  font-weight: 650;
+}
+small,
+strong,
+#checks {
+  color: var(--sea);
+}
+strong {
+  font-size: 12px;
+  background: var(--mist);
+  padding: 5px 10px;
+  border-radius: 16px;
+}
+.bad {
+  color: #a02a19;
+  background: #fff0e9;
+}
+#protocols {
+  display: inline-flex;
+  gap: 3px;
+  background: #edf2f1;
+  padding: 4px;
+  border-radius: 9px;
+  margin: 18px 0 12px;
+}
+#protocols button {
+  font: 600 13px var(--mono);
+  padding: 8px 16px;
+}
+button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+#path {
+  padding: 13px;
+  background: #173943;
+  color: #b4f8d9;
+  letter-spacing: 0;
+  border-radius: 8px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#flow {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 6px;
+}
+#flow div {
+  flex: 1;
+  font-size: 13px;
+  color: var(--muted);
+}
+#flow b {
+  display: block;
+  color: var(--ink);
+  font-size: 15px;
+}
+#flow span {
+  font-size: 24px;
+  color: var(--sea);
+  margin-right: 6%;
+}
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+pre {
+  background: #f3f7f6;
+  padding: 14px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 13px/1.6 var(--mono);
+  margin: 0;
+}
+details {
+  border-top: 1px solid var(--line);
+  margin-top: 15px;
+  padding-top: 12px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+#checks,
+details pre {
+  margin-top: 10px;
+}
+footer {
+  font-size: 12px;
+}
+@media (max-width: 850px) {
+  .layout {
+    grid-template-columns: 100%;
+  }
+  .intro {
+    align-items: start;
+    flex-direction: column;
+  }
+  nav {
+    max-height: 150px;
+    overflow: auto;
+  }
+  header > span {
+    display: none;
+  }
+  article {
+    padding: 18px;
+  }
+  #flow span {
+    margin: 0;
+  }
+  .cols {
+    grid-template-columns: 1fr;
+  }
+  main {
+    margin: 18px auto;
+  }
+  #flow div {
+    font-size: 11px;
+  }
+  #flow b {
+    font-size: 13px;
+  }
+}

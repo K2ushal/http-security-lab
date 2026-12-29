@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>HTTP Security Lab | Trace explorer</title>
+<style>/*STYLE*/</style>
+<header><b><span class="mark">⇄</span> HTTP Security Lab</b><span>LOCAL EXPERIMENT &nbsp; / &nbsp; 01</span></header>
+<main>
+  <div class="intro"><div><h1>Trace explorer</h1><p>Compare the same request over HTTP/1.1 and HTTP/2.</p></div><div id="summary"></div></div>
+  <div class="layout">
+    <aside><label for="filter">Scenarios</label><select id="filter" aria-label="Filter by topic"><option value="">All topics</option></select><nav aria-label="Scenarios"></nav></aside>
+    <article aria-live="polite">
+      <div class="top"><small id="category"></small><strong id="state"></strong></div>
+      <h2></h2><p id="question"></p>
+      <div id="protocols" aria-label="Incoming protocol"><button>HTTP/1.1</button><button>HTTP/2</button></div>
+      <div id="path"></div><div id="flow"></div>
+      <h3>What changed at the proxy?</h3><p id="change"></p>
+      <div class="cols"><div><h3>Incoming request</h3><pre id="incoming"></pre></div><div><h3>Origin request</h3><pre id="forward"></pre></div></div>
+      <h3>Client response</h3><pre id="response"></pre>
+      <details><summary id="count"></summary><div id="checks"></div></details>
+      <details><summary>Trace data</summary><pre id="raw"></pre></details>
+    </article>
+  </div>
+  <footer>Recorded local exchanges · Selected fields only · Temporary ports replaced with labels · No live network requests</footer>
+</main>
+<script type="application/json" id="dataset">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</html>

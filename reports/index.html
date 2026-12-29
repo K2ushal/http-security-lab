@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>HTTP Security Lab | Trace explorer</title>
+<style>:root {
+  --ink: #142f37;
+  --muted: #516b71;
+  --sea: #006858;
+  --line: #d6e2df;
+  --mist: #e1f5ed;
+  --mono: ui-monospace, Consolas, monospace;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f2f6f5;
+  color: var(--ink);
+  font:
+    15px/1.48 system-ui,
+    sans-serif;
+}
+header,
+.intro,
+.top,
+#flow,
+header b {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+header {
+  padding: 15px max(5%, calc((100% - 1160px) / 2));
+  background: #102f37;
+  color: white;
+}
+header b {
+  font-size: 17px;
+}
+.mark {
+  color: #80ebbf;
+  font-size: 24px;
+}
+header > span,
+small,
+#path {
+  font: 600 12px var(--mono);
+  letter-spacing: 1px;
+}
+header > span {
+  color: #aad6cf;
+}
+main {
+  width: min(90%, 1160px);
+  margin: 32px auto;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  letter-spacing: -0.04em;
+}
+h1 {
+  font-size: 36px;
+}
+h2 {
+  font-size: 28px;
+  margin: 5px 0;
+}
+h3 {
+  font-size: 15px;
+  margin: 20px 0 7px;
+}
+p,
+footer {
+  color: var(--muted);
+}
+#summary {
+  display: flex;
+  gap: 24px;
+}
+#summary b {
+  display: block;
+  font-size: 22px;
+  letter-spacing: -1px;
+  color: var(--ink);
+}
+#summary span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.layout {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 22px;
+  margin: 26px 0;
+}
+aside,
+article {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 14px;
+  min-width: 0;
+}
+aside {
+  align-self: start;
+  padding: 16px 11px;
+}
+article {
+  padding: 26px;
+}
+label {
+  font-weight: 700;
+  margin-left: 7px;
+}
+button,
+select {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  border-radius: 7px;
+}
+select {
+  width: 96%;
+  margin: 12px 2%;
+  border: 1px solid var(--line);
+  padding: 9px;
+}
+button:hover {
+  background: #eef5f2;
+}
+nav button {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  text-align: left;
+  padding: 12px 8px;
+  align-items: baseline;
+  font-size: 14px;
+}
+nav button span {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+nav button[aria-current="true"] {
+  background: var(--mist);
+  color: var(--sea);
+  font-weight: 650;
+}
+small,
+strong,
+#checks {
+  color: var(--sea);
+}
+strong {
+  font-size: 12px;
+  background: var(--mist);
+  padding: 5px 10px;
+  border-radius: 16px;
+}
+.bad {
+  color: #a02a19;
+  background: #fff0e9;
+}
+#protocols {
+  display: inline-flex;
+  gap: 3px;
+  background: #edf2f1;
+  padding: 4px;
+  border-radius: 9px;
+  margin: 18px 0 12px;
+}
+#protocols button {
+  font: 600 13px var(--mono);
+  padding: 8px 16px;
+}
+button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+#path {
+  padding: 13px;
+  background: #173943;
+  color: #b4f8d9;
+  letter-spacing: 0;
+  border-radius: 8px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#flow {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 6px;
+}
+#flow div {
+  flex: 1;
+  font-size: 13px;
+  color: var(--muted);
+}
+#flow b {
+  display: block;
+  color: var(--ink);
+  font-size: 15px;
+}
+#flow span {
+  font-size: 24px;
+  color: var(--sea);
+  margin-right: 6%;
+}
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+pre {
+  background: #f3f7f6;
+  padding: 14px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 13px/1.6 var(--mono);
+  margin: 0;
+}
+details {
+  border-top: 1px solid var(--line);
+  margin-top: 15px;
+  padding-top: 12px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+#checks,
+details pre {
+  margin-top: 10px;
+}
+footer {
+  font-size: 12px;
+}
+@media (max-width: 850px) {
+  .layout {
+    grid-template-columns: 100%;
+  }
+  .intro {
+    align-items: start;
+    flex-direction: column;
+  }
+  nav {
+    max-height: 150px;
+    overflow: auto;
+  }
+  header > span {
+    display: none;
+  }
+  article {
+    padding: 18px;
+  }
+  #flow span {
+    margin: 0;
+  }
+  .cols {
+    grid-template-columns: 1fr;
+  }
+  main {
+    margin: 18px auto;
+  }
+  #flow div {
+    font-size: 11px;
+  }
+  #flow b {
+    font-size: 13px;
+  }
+}
+</style>
+<header><b><span class="mark">⇄</span> HTTP Security Lab</b><span>LOCAL EXPERIMENT &nbsp; / &nbsp; 01</span></header>
+<main>
+  <div class="intro"><div><h1>Trace explorer</h1><p>Compare the same request over HTTP/1.1 and HTTP/2.</p></div><div id="summary"></div></div>
+  <div class="layout">
+    <aside><label for="filter">Scenarios</label><select id="filter" aria-label="Filter by topic"><option value="">All topics</option></select><nav aria-label="Scenarios"></nav></aside>
+    <article aria-live="polite">
+      <div class="top"><small id="category"></small><strong id="state"></strong></div>
+      <h2></h2><p id="question"></p>
+      <div id="protocols" aria-label="Incoming protocol"><button>HTTP/1.1</button><button>HTTP/2</button></div>
+      <div id="path"></div><div id="flow"></div>
+      <h3>What changed at the proxy?</h3><p id="change"></p>
+      <div class="cols"><div><h3>Incoming request</h3><pre id="incoming"></pre></div><div><h3>Origin request</h3><pre id="forward"></pre></div></div>
+      <h3>Client response</h3><pre id="response"></pre>
+      <details><summary id="count"></summary><div id="checks"></div></details>
+      <details><summary>Trace data</summary><pre id="raw"></pre></details>
+    </article>
+  </div>
+  <footer>Recorded local exchanges · Selected fields only · Temporary ports replaced with labels · No live network requests</footer>
+</main>
+<script type="application/json" id="dataset">{"schema":1,"results":[{"id":"read","group":"Semantics","title":"Read the guide","question":"Does a change of protocol affect the returned text?","request":{"method":"GET","path":"/guide","headers":{}},"expected":{"status":200,"body":"HTTP field guide","fields":{"cache-control":"public, max-age=60","etag":"\"guide-v1\""}},"runs":[{"version":"1.1","trace":{"edge":{"method":"GET","path":"/guide","headers":{},"version":"1.1","authority":"127.0.0.1:EDGE","fields":["host"]},"alpn":"http/1.1","tls":"TLSv1.3","origin":{"method":"GET","path":"/guide","headers":{},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"16","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin"},"body":"HTTP field guide"},"client":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"16","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin"},"body":"HTTP field guide"}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true},{"name":"cache-control","pass":true},{"name":"etag","pass":true}],"pass":true},{"version":"2.0","trace":{"edge":{"method":"GET","path":"/guide","headers":{},"version":"2.0","authority":"localhost:EDGE","fields":[":method",":path",":authority",":scheme"]},"alpn":"h2","tls":"TLSv1.3","origin":{"method":"GET","path":"/guide","headers":{},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"16","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin"},"body":"HTTP field guide"},"client":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"16","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin"},"body":"HTTP field guide"}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true},{"name":"cache-control","pass":true},{"name":"etag","pass":true}],"pass":true}],"equivalent":true,"pass":true},{"id":"head","group":"Semantics","title":"Headers without a body","question":"HEAD describes the same representation as GET. Check its length even though no bytes arrive.","request":{"method":"HEAD","path":"/guide","headers":{}},"expected":{"status":200,"body":"","fields":{"content-length":"16","etag":"\"guide-v1\""}},"runs":[{"version":"1.1","trace":{"edge":{"method":"HEAD","path":"/guide","headers":{},"version":"1.1","authority":"127.0.0.1:EDGE","fields":["host"]},"alpn":"http/1.1","tls":"TLSv1.3","origin":{"method":"HEAD","path":"/guide","headers":{},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"16","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin"},"body":""},"client":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"16","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin"},"body":""}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true},{"name":"content-length","pass":true},{"name":"etag","pass":true}],"pass":true},{"version":"2.0","trace":{"edge":{"method":"HEAD","path":"/guide","headers":{},"version":"2.0","authority":"localhost:EDGE","fields":[":method",":path",":authority",":scheme"]},"alpn":"h2","tls":"TLSv1.3","origin":{"method":"HEAD","path":"/guide","headers":{},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"16","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin"},"body":""},"client":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"16","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin"},"body":""}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true},{"name":"content-length","pass":true},{"name":"etag","pass":true}],"pass":true}],"equivalent":true,"pass":true},{"id":"fresh","group":"Caching","title":"Reuse a current copy","question":"A matching validator means the client can keep its representation. No shared cache runs in this lab.","request":{"method":"GET","path":"/guide","headers":{"if-none-match":"\"guide-v1\""}},"expected":{"status":304,"body":"","fields":{"etag":"\"guide-v1\""}},"runs":[{"version":"1.1","trace":{"edge":{"method":"GET","path":"/guide","headers":{"if-none-match":"\"guide-v1\""},"version":"1.1","authority":"127.0.0.1:EDGE","fields":["host"]},"alpn":"http/1.1","tls":"TLSv1.3","origin":{"method":"GET","path":"/guide","headers":{"if-none-match":"\"guide-v1\""},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":304,"headers":{"content-type":"text/plain; charset=utf-8","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin"},"body":""},"client":{"status":304,"headers":{"content-type":"text/plain; charset=utf-8","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin"},"body":""}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true},{"name":"etag","pass":true}],"pass":true},{"version":"2.0","trace":{"edge":{"method":"GET","path":"/guide","headers":{"if-none-match":"\"guide-v1\""},"version":"2.0","authority":"localhost:EDGE","fields":[":method",":path",":authority",":scheme"]},"alpn":"h2","tls":"TLSv1.3","origin":{"method":"GET","path":"/guide","headers":{"if-none-match":"\"guide-v1\""},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":304,"headers":{"content-type":"text/plain; charset=utf-8","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin"},"body":""},"client":{"status":304,"headers":{"content-type":"text/plain; charset=utf-8","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin"},"body":""}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true},{"name":"etag","pass":true}],"pass":true}],"equivalent":true,"pass":true},{"id":"stale","group":"Caching","title":"Refresh an old copy","question":"An old validator should return the current representation.","request":{"method":"GET","path":"/guide","headers":{"if-none-match":"\"guide-v0\""}},"expected":{"status":200,"body":"HTTP field guide","fields":{"etag":"\"guide-v1\""}},"runs":[{"version":"1.1","trace":{"edge":{"method":"GET","path":"/guide","headers":{"if-none-match":"\"guide-v0\""},"version":"1.1","authority":"127.0.0.1:EDGE","fields":["host"]},"alpn":"http/1.1","tls":"TLSv1.3","origin":{"method":"GET","path":"/guide","headers":{"if-none-match":"\"guide-v0\""},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"16","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin"},"body":"HTTP field guide"},"client":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"16","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin"},"body":"HTTP field guide"}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true},{"name":"etag","pass":true}],"pass":true},{"version":"2.0","trace":{"edge":{"method":"GET","path":"/guide","headers":{"if-none-match":"\"guide-v0\""},"version":"2.0","authority":"localhost:EDGE","fields":[":method",":path",":authority",":scheme"]},"alpn":"h2","tls":"TLSv1.3","origin":{"method":"GET","path":"/guide","headers":{"if-none-match":"\"guide-v0\""},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"16","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin"},"body":"HTTP field guide"},"client":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"16","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin"},"body":"HTTP field guide"}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true},{"name":"etag","pass":true}],"pass":true}],"equivalent":true,"pass":true},{"id":"guest","group":"Access","title":"Missing identity","question":"The private page requires an identity. The lab uses fixed role labels instead of real credentials.","request":{"method":"GET","path":"/notes","headers":{}},"expected":{"status":401,"body":"Identity required","fields":{"www-authenticate":"Lab realm=\"notes\"","cache-control":"private, no-store"}},"runs":[{"version":"1.1","trace":{"edge":{"method":"GET","path":"/notes","headers":{},"version":"1.1","authority":"127.0.0.1:EDGE","fields":["host"]},"alpn":"http/1.1","tls":"TLSv1.3","origin":{"method":"GET","path":"/notes","headers":{},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":401,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"17","cache-control":"private, no-store","www-authenticate":"Lab realm=\"notes\""},"body":"Identity required"},"client":{"status":401,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"17","cache-control":"private, no-store","www-authenticate":"Lab realm=\"notes\""},"body":"Identity required"}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true},{"name":"www-authenticate","pass":true},{"name":"cache-control","pass":true}],"pass":true},{"version":"2.0","trace":{"edge":{"method":"GET","path":"/notes","headers":{},"version":"2.0","authority":"localhost:EDGE","fields":[":method",":path",":authority",":scheme"]},"alpn":"h2","tls":"TLSv1.3","origin":{"method":"GET","path":"/notes","headers":{},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":401,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"17","cache-control":"private, no-store","www-authenticate":"Lab realm=\"notes\""},"body":"Identity required"},"client":{"status":401,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"17","cache-control":"private, no-store","www-authenticate":"Lab realm=\"notes\""},"body":"Identity required"}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true},{"name":"www-authenticate","pass":true},{"name":"cache-control","pass":true}],"pass":true}],"equivalent":true,"pass":true},{"id":"member","group":"Access","title":"Insufficient permission","question":"The reader is known but does not have permission to read editorial notes.","request":{"method":"GET","path":"/notes","headers":{"x-lab-role":"reader"}},"expected":{"status":403,"body":"Editor required","fields":{"cache-control":"private, no-store"}},"runs":[{"version":"1.1","trace":{"edge":{"method":"GET","path":"/notes","headers":{"x-lab-role":"reader"},"version":"1.1","authority":"127.0.0.1:EDGE","fields":["host"]},"alpn":"http/1.1","tls":"TLSv1.3","origin":{"method":"GET","path":"/notes","headers":{"x-lab-role":"reader"},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":403,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"15","cache-control":"private, no-store"},"body":"Editor required"},"client":{"status":403,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"15","cache-control":"private, no-store"},"body":"Editor required"}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true},{"name":"cache-control","pass":true}],"pass":true},{"version":"2.0","trace":{"edge":{"method":"GET","path":"/notes","headers":{"x-lab-role":"reader"},"version":"2.0","authority":"localhost:EDGE","fields":[":method",":path",":authority",":scheme"]},"alpn":"h2","tls":"TLSv1.3","origin":{"method":"GET","path":"/notes","headers":{"x-lab-role":"reader"},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":403,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"15","cache-control":"private, no-store"},"body":"Editor required"},"client":{"status":403,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"15","cache-control":"private, no-store"},"body":"Editor required"}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true},{"name":"cache-control","pass":true}],"pass":true}],"equivalent":true,"pass":true},{"id":"editor","group":"Access","title":"Private response","question":"An editor can read the notes. The response must instruct caches not to store them.","request":{"method":"GET","path":"/notes","headers":{"x-lab-role":"editor"}},"expected":{"status":200,"body":"Draft notes","fields":{"cache-control":"private, no-store"}},"runs":[{"version":"1.1","trace":{"edge":{"method":"GET","path":"/notes","headers":{"x-lab-role":"editor"},"version":"1.1","authority":"127.0.0.1:EDGE","fields":["host"]},"alpn":"http/1.1","tls":"TLSv1.3","origin":{"method":"GET","path":"/notes","headers":{"x-lab-role":"editor"},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"11","cache-control":"private, no-store"},"body":"Draft notes"},"client":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"11","cache-control":"private, no-store"},"body":"Draft notes"}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true},{"name":"cache-control","pass":true}],"pass":true},{"version":"2.0","trace":{"edge":{"method":"GET","path":"/notes","headers":{"x-lab-role":"editor"},"version":"2.0","authority":"localhost:EDGE","fields":[":method",":path",":authority",":scheme"]},"alpn":"h2","tls":"TLSv1.3","origin":{"method":"GET","path":"/notes","headers":{"x-lab-role":"editor"},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"11","cache-control":"private, no-store"},"body":"Draft notes"},"client":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"11","cache-control":"private, no-store"},"body":"Draft notes"}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true},{"name":"cache-control","pass":true}],"pass":true}],"equivalent":true,"pass":true},{"id":"preflight","group":"Browser policy","title":"Allowed preflight","question":"The origin explicitly allows the sample reader site to request GET.","request":{"method":"OPTIONS","path":"/guide","headers":{"origin":"https://reader.example","access-control-request-method":"GET"}},"expected":{"status":204,"body":"","fields":{"access-control-allow-origin":"https://reader.example","access-control-allow-methods":"GET, HEAD","vary":"Origin, Access-Control-Request-Method"}},"runs":[{"version":"1.1","trace":{"edge":{"method":"OPTIONS","path":"/guide","headers":{"origin":"https://reader.example","access-control-request-method":"GET"},"version":"1.1","authority":"127.0.0.1:EDGE","fields":["host"]},"alpn":"http/1.1","tls":"TLSv1.3","origin":{"method":"OPTIONS","path":"/guide","headers":{"origin":"https://reader.example","access-control-request-method":"GET"},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":204,"headers":{"content-type":"text/plain; charset=utf-8","cache-control":"no-store","vary":"Origin, Access-Control-Request-Method","access-control-allow-methods":"GET, HEAD","access-control-allow-origin":"https://reader.example"},"body":""},"client":{"status":204,"headers":{"content-type":"text/plain; charset=utf-8","cache-control":"no-store","vary":"Origin, Access-Control-Request-Method","access-control-allow-methods":"GET, HEAD","access-control-allow-origin":"https://reader.example"},"body":""}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true},{"name":"access-control-allow-origin","pass":true},{"name":"access-control-allow-methods","pass":true},{"name":"vary","pass":true}],"pass":true},{"version":"2.0","trace":{"edge":{"method":"OPTIONS","path":"/guide","headers":{"origin":"https://reader.example","access-control-request-method":"GET"},"version":"2.0","authority":"localhost:EDGE","fields":[":method",":path",":authority",":scheme"]},"alpn":"h2","tls":"TLSv1.3","origin":{"method":"OPTIONS","path":"/guide","headers":{"origin":"https://reader.example","access-control-request-method":"GET"},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":204,"headers":{"content-type":"text/plain; charset=utf-8","cache-control":"no-store","vary":"Origin, Access-Control-Request-Method","access-control-allow-methods":"GET, HEAD","access-control-allow-origin":"https://reader.example"},"body":""},"client":{"status":204,"headers":{"content-type":"text/plain; charset=utf-8","cache-control":"no-store","vary":"Origin, Access-Control-Request-Method","access-control-allow-methods":"GET, HEAD","access-control-allow-origin":"https://reader.example"},"body":""}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true},{"name":"access-control-allow-origin","pass":true},{"name":"access-control-allow-methods","pass":true},{"name":"vary","pass":true}],"pass":true}],"equivalent":true,"pass":true},{"id":"other","group":"Browser policy","title":"No cross-origin grant","question":"HTTP can return 200 while browser JavaScript cannot read the response. Only the headers are checked here.","request":{"method":"GET","path":"/guide","headers":{"origin":"https://other.example"}},"expected":{"status":200,"body":"HTTP field guide","fields":{"access-control-allow-origin":null,"vary":"Origin"}},"runs":[{"version":"1.1","trace":{"edge":{"method":"GET","path":"/guide","headers":{"origin":"https://other.example"},"version":"1.1","authority":"127.0.0.1:EDGE","fields":["host"]},"alpn":"http/1.1","tls":"TLSv1.3","origin":{"method":"GET","path":"/guide","headers":{"origin":"https://other.example"},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"16","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin"},"body":"HTTP field guide"},"client":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"16","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin"},"body":"HTTP field guide"}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true},{"name":"access-control-allow-origin","pass":true},{"name":"vary","pass":true}],"pass":true},{"version":"2.0","trace":{"edge":{"method":"GET","path":"/guide","headers":{"origin":"https://other.example"},"version":"2.0","authority":"localhost:EDGE","fields":[":method",":path",":authority",":scheme"]},"alpn":"h2","tls":"TLSv1.3","origin":{"method":"GET","path":"/guide","headers":{"origin":"https://other.example"},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"16","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin"},"body":"HTTP field guide"},"client":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"16","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin"},"body":"HTTP field guide"}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true},{"name":"access-control-allow-origin","pass":true},{"name":"vary","pass":true}],"pass":true}],"equivalent":true,"pass":true},{"id":"allowed","group":"Browser policy","title":"Explicit origin grant","question":"The reply names the allowed site and tells caches that the response varies by Origin.","request":{"method":"GET","path":"/guide","headers":{"origin":"https://reader.example"}},"expected":{"status":200,"body":"HTTP field guide","fields":{"access-control-allow-origin":"https://reader.example","vary":"Origin"}},"runs":[{"version":"1.1","trace":{"edge":{"method":"GET","path":"/guide","headers":{"origin":"https://reader.example"},"version":"1.1","authority":"127.0.0.1:EDGE","fields":["host"]},"alpn":"http/1.1","tls":"TLSv1.3","origin":{"method":"GET","path":"/guide","headers":{"origin":"https://reader.example"},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"16","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin","access-control-allow-origin":"https://reader.example"},"body":"HTTP field guide"},"client":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"16","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin","access-control-allow-origin":"https://reader.example"},"body":"HTTP field guide"}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true},{"name":"access-control-allow-origin","pass":true},{"name":"vary","pass":true}],"pass":true},{"version":"2.0","trace":{"edge":{"method":"GET","path":"/guide","headers":{"origin":"https://reader.example"},"version":"2.0","authority":"localhost:EDGE","fields":[":method",":path",":authority",":scheme"]},"alpn":"h2","tls":"TLSv1.3","origin":{"method":"GET","path":"/guide","headers":{"origin":"https://reader.example"},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"16","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin","access-control-allow-origin":"https://reader.example"},"body":"HTTP field guide"},"client":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"16","etag":"\"guide-v1\"","cache-control":"public, max-age=60","vary":"Origin","access-control-allow-origin":"https://reader.example"},"body":"HTTP field guide"}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true},{"name":"access-control-allow-origin","pass":true},{"name":"vary","pass":true}],"pass":true}],"equivalent":true,"pass":true},{"id":"query","group":"Semantics","title":"Preserve repeated fields","question":"The origin should receive both query values in order and decode the space once.","request":{"method":"GET","path":"/topics?tag=http&tag=web%20security","headers":{}},"expected":{"status":200,"body":"[\"http\",\"web security\"]","fields":{}},"runs":[{"version":"1.1","trace":{"edge":{"method":"GET","path":"/topics?tag=http&tag=web%20security","headers":{},"version":"1.1","authority":"127.0.0.1:EDGE","fields":["host"]},"alpn":"http/1.1","tls":"TLSv1.3","origin":{"method":"GET","path":"/topics?tag=http&tag=web%20security","headers":{},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"23","cache-control":"no-store"},"body":"[\"http\",\"web security\"]"},"client":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"23","cache-control":"no-store"},"body":"[\"http\",\"web security\"]"}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true}],"pass":true},{"version":"2.0","trace":{"edge":{"method":"GET","path":"/topics?tag=http&tag=web%20security","headers":{},"version":"2.0","authority":"localhost:EDGE","fields":[":method",":path",":authority",":scheme"]},"alpn":"h2","tls":"TLSv1.3","origin":{"method":"GET","path":"/topics?tag=http&tag=web%20security","headers":{},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"23","cache-control":"no-store"},"body":"[\"http\",\"web security\"]"},"client":{"status":200,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"23","cache-control":"no-store"},"body":"[\"http\",\"web security\"]"}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true}],"pass":true}],"equivalent":true,"pass":true},{"id":"method","group":"Semantics","title":"Unsupported operation","question":"The route is read-only. The reply must identify allowed methods.","request":{"method":"POST","path":"/guide","headers":{}},"expected":{"status":405,"body":"Read only","fields":{"allow":"GET, HEAD, OPTIONS"}},"runs":[{"version":"1.1","trace":{"edge":{"method":"POST","path":"/guide","headers":{},"version":"1.1","authority":"127.0.0.1:EDGE","fields":["host"]},"alpn":"http/1.1","tls":"TLSv1.3","origin":{"method":"POST","path":"/guide","headers":{},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":405,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"9","cache-control":"no-store","vary":"Origin","allow":"GET, HEAD, OPTIONS"},"body":"Read only"},"client":{"status":405,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"9","cache-control":"no-store","vary":"Origin","allow":"GET, HEAD, OPTIONS"},"body":"Read only"}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true},{"name":"allow","pass":true}],"pass":true},{"version":"2.0","trace":{"edge":{"method":"POST","path":"/guide","headers":{},"version":"2.0","authority":"localhost:EDGE","fields":[":method",":path",":authority",":scheme"]},"alpn":"h2","tls":"TLSv1.3","origin":{"method":"POST","path":"/guide","headers":{},"version":"1.1","authority":"loopback:origin","fields":["host"]},"upstream":{"status":405,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"9","cache-control":"no-store","vary":"Origin","allow":"GET, HEAD, OPTIONS"},"body":"Read only"},"client":{"status":405,"headers":{"content-type":"text/plain; charset=utf-8","content-length":"9","cache-control":"no-store","vary":"Origin","allow":"GET, HEAD, OPTIONS"},"body":"Read only"}},"checks":[{"name":"TLS protocol negotiation","pass":true},{"name":"Edge HTTP version","pass":true},{"name":"Origin HTTP version","pass":true},{"name":"edge method","pass":true},{"name":"edge path","pass":true},{"name":"edge headers","pass":true},{"name":"origin method","pass":true},{"name":"origin path","pass":true},{"name":"origin headers","pass":true},{"name":"Response preserved","pass":true},{"name":"Status","pass":true},{"name":"Body","pass":true},{"name":"allow","pass":true}],"pass":true}],"equivalent":true,"pass":true}]}</script>
+<script>const $ = (selector) => document.querySelector(selector);
+const { results } = JSON.parse($("#dataset").textContent);
+const text = (selector, value) => ($(selector).textContent = value);
+function add(parent, tag, value) {
+  const child = document.createElement(tag);
+  child.textContent = value;
+  parent.append(child);
+  return child;
+}
+const tabs = [...document.querySelectorAll("#protocols button")];
+const filter = $("#filter");
+let current = results.find((s) => !s.pass) || results[0],
+  protocol = 1;
+for (const group of new Set(results.map((s) => s.group)))
+  add(filter, "option", group);
+for (const [caption, n] of [
+  ["Scenarios", results.length],
+  ["Exchanges", results.flatMap((s) => s.runs).length],
+  ["Passed", results.filter((s) => s.pass).length],
+]) {
+  const tile = add($("#summary"), "span", "");
+  add(tile, "b", n);
+  tile.append(caption);
+}
+const fields = (h) =>
+  Object.entries(h)
+    .map(([k, v]) => k + ": " + v)
+    .join("\n");
+function render() {
+  const s = current,
+    run = s.runs[protocol],
+    t = run.trace;
+  document
+    .querySelectorAll("nav button")
+    .forEach((b) => b.setAttribute("aria-current", b.dataset.id === s.id));
+  tabs.forEach((b, i) => b.setAttribute("aria-pressed", i === protocol));
+  text("#category", s.group.toUpperCase());
+  text("#state", s.equivalent ? "Responses match" : "Responses differ");
+  $("#state").className = s.equivalent ? "" : "bad";
+  text("h2", s.title);
+  text("#question", s.question);
+  text("#path", t.edge.method + " " + t.edge.path);
+  const flow = $("#flow");
+  flow.replaceChildren();
+  for (const [title, caption] of [
+    ["Client", t.tls],
+    ["TLS proxy", "HTTP/" + t.edge.version],
+    ["Origin", "HTTP/" + t.origin.version],
+    ["Response", t.client.status + " status"],
+  ]) {
+    if (flow.children.length) add(flow, "span", "→");
+    const node = add(flow, "div", "");
+    add(node, "b", title);
+    node.append(caption);
+  }
+  text(
+    "#change",
+    protocol === 1
+      ? "The proxy reads HTTP/2 pseudo-headers and creates an HTTP/1.1 request with a Host field for the local origin."
+      : "Both hops use HTTP/1.1. The proxy sends a new Host value for its local destination.",
+  );
+  for (const [id, hop] of [
+    ["#incoming", t.edge],
+    ["#forward", t.origin],
+  ]) {
+    text(
+      id,
+      [
+        hop.fields.join("  "),
+        "Destination: " + hop.authority,
+        fields(hop.headers),
+      ]
+        .filter(Boolean)
+        .join("\n"),
+    );
+  }
+  text(
+    "#response",
+    fields(t.client.headers) + "\n\nBody: " + (t.client.body || "(empty)"),
+  );
+  text(
+    "#count",
+    run.checks.filter((c) => c.pass).length +
+      " / " +
+      run.checks.length +
+      " checks passed",
+  );
+  $("#checks").replaceChildren();
+  for (const c of run.checks) {
+    const row = add($("#checks"), "div", (c.pass ? "✓ " : "✕ ") + c.name);
+    if (!c.pass) {
+      row.className = "bad";
+      add(row, "pre", JSON.stringify(c, null, 2));
+    }
+  }
+  text("#raw", JSON.stringify(t, null, 2));
+}
+function menu() {
+  const nav = $("nav");
+  nav.replaceChildren();
+  const list = results.filter((s) => !filter.value || s.group === filter.value);
+  if (!list.includes(current)) current = list[0];
+  for (const s of list) {
+    const b = add(nav, "button", "");
+    b.dataset.id = s.id;
+    add(b, "span", String(results.indexOf(s) + 1).padStart(2, "0"));
+    b.append((s.pass ? "" : "FAIL · ") + s.title);
+    b.onclick = () => {
+      current = s;
+      render();
+    };
+  }
+  render();
+}
+tabs.forEach(
+  (b, i) =>
+    (b.onclick = () => {
+      protocol = i;
+      render();
+    }),
+);
+filter.onchange = menu;
+menu();
+</script>
+</html>
