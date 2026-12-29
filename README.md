@@ -1,5 +1,7 @@
 # HTTP Security Lab
 
+[Live HTTP/3, browser cache and session study](docs/live.md) · [Recorded QUIC results](reports/http3.json)
+
 **Can HTTP/1.1 and HTTP/2 agree on the same wrong answer?**
 
 The original regression suite missed one controlled change because every observation agreed and the expected media type was absent from the test. Adding a separate media-type check caught it. This is a measured gap in the lab's test coverage.
@@ -108,4 +110,4 @@ flowchart TD
 
 ## Scope
 
-Use these fixtures locally. The proxy has no user-supplied destination. There is no public listener, scanner, real sign-in, shared cache, packet capture or HTTP/3 implementation. The report contains selected application-level fields. The experiment does not assess third-party servers or claim full RFC compliance.
+Use these fixtures locally. The proxy has no user-supplied destination. The core two-protocol study has no public listener, scanner, external identity provider, shared proxy cache or packet capture. An optional independent fixture adds HTTP/3, and a separate browser trial measures cache reuse and session expiry. The report contains selected application-level fields. The experiment does not assess third-party servers or claim full RFC compliance.

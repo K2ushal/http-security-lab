@@ -1,0 +1,64 @@
+{
+  "negotiated": "h3",
+  "transport": "QUIC over loopback UDP",
+  "results": [
+    {
+      "scenario": "read",
+      "compared_versions": [
+        "1.1",
+        "2.0"
+      ],
+      "stream": 0,
+      "status": 200,
+      "headers": {
+        "etag": "\"guide-v1\"",
+        "cache-control": "public, max-age=60",
+        "content-length": "16"
+      },
+      "body": "HTTP field guide"
+    },
+    {
+      "scenario": "head",
+      "compared_versions": [
+        "1.1",
+        "2.0"
+      ],
+      "stream": 4,
+      "status": 200,
+      "headers": {
+        "etag": "\"guide-v1\"",
+        "cache-control": "public, max-age=60"
+      },
+      "body": ""
+    },
+    {
+      "scenario": "fresh",
+      "compared_versions": [
+        "1.1",
+        "2.0"
+      ],
+      "stream": 8,
+      "status": 304,
+      "headers": {
+        "etag": "\"guide-v1\"",
+        "cache-control": "public, max-age=60"
+      },
+      "body": ""
+    },
+    {
+      "scenario": "stale",
+      "compared_versions": [
+        "1.1",
+        "2.0"
+      ],
+      "stream": 12,
+      "status": 200,
+      "headers": {
+        "etag": "\"guide-v1\"",
+        "cache-control": "public, max-age=60",
+        "content-length": "16"
+      },
+      "body": "HTTP field guide"
+    }
+  ]
+}
